@@ -19,11 +19,14 @@ interface QuickViewModalProps {
   onClose: () => void;
 }
 
+import { useRouter } from "next/navigation";
+
 export const QuickViewModal: React.FC<QuickViewModalProps> = ({
   product,
   isOpen,
   onClose,
 }) => {
+  const router = useRouter();
   const { addItem } = useCartStore();
   const { toggleWishlist, isInWishlist } = useWishlistStore();
   const [quantity, setQuantity] = useState(1);
@@ -40,6 +43,12 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
       icon: "🛍️",
     });
     setTimeout(() => setIsAdded(false), 2000);
+  };
+
+  const handleBuyNow = () => {
+    addItem(product, quantity);
+    onClose();
+    router.push("/checkout");
   };
 
   return (
@@ -62,11 +71,6 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
               alt={product.name}
               className="w-full h-full object-cover"
             />
-            {product.badge && (
-              <span className="absolute top-3 left-3 px-3 py-1 text-[10px] font-bold uppercase rounded-md bg-[#5C061D] text-[#C9A227]">
-                {product.badge}
-              </span>
-            )}
           </div>
 
           {/* Right Product Details */}
@@ -119,56 +123,66 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
             </div>
 
             {/* Actions */}
-            <div className="flex items-center gap-3 pt-2">
-              <div className="flex items-center border border-[#E8D8D3] rounded-xl px-3 py-2 bg-white">
+            <div className="flex flex-col gap-2 pt-2">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center border border-[#E8D8D3] rounded-xl px-3 py-2 bg-white">
+                  <button
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    className="text-[#5C061D] font-bold px-1"
+                  >
+                    -
+                  </button>
+                  <span className="text-xs font-bold px-3">{quantity}</span>
+                  <button
+                    onClick={() => setQuantity((q) => q + 1)}
+                    className="text-[#5C061D] font-bold px-1"
+                  >
+                    +
+                  </button>
+                </div>
+
                 <button
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="text-[#5C061D] font-bold px-1"
+                  onClick={handleAddToCart}
+                  className={`flex-1 py-3 px-4 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 ${
+                    isAdded
+                      ? "bg-green-700 text-white"
+                      : "bg-[#FFF9F8] text-[#5C061D] border border-[#5C061D] hover:bg-[#5C061D] hover:text-white"
+                  }`}
                 >
-                  -
+                  {isAdded ? (
+                    <>
+                      <Check className="w-4 h-4" />
+                      <span>Added to Cart</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBag className="w-4 h-4 text-[#C9A227]" />
+                      <span>Add to Cart</span>
+                    </>
+                  )}
                 </button>
-                <span className="text-xs font-bold px-3">{quantity}</span>
+
                 <button
-                  onClick={() => setQuantity((q) => q + 1)}
-                  className="text-[#5C061D] font-bold px-1"
+                  onClick={() => {
+                    toggleWishlist(product.id);
+                    toast(isWishlisted ? "Removed from Wishlist" : "Saved to Wishlist ❤️");
+                  }}
+                  className={`p-3 rounded-xl border transition-colors ${
+                    isWishlisted
+                      ? "bg-[#A3183F] text-white border-[#A3183F]"
+                      : "bg-white text-[#5C061D] border-[#E8D8D3]"
+                  }`}
                 >
-                  +
+                  <Heart className={`w-4 h-4 ${isWishlisted ? "fill-white" : ""}`} />
                 </button>
               </div>
 
+              {/* Direct Buy Now Button */}
               <button
-                onClick={handleAddToCart}
-                className={`flex-1 py-3 px-4 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 ${
-                  isAdded
-                    ? "bg-green-700 text-white"
-                    : "bg-[#5C061D] text-white hover:bg-[#7A0A28]"
-                }`}
+                onClick={handleBuyNow}
+                className="w-full py-3 px-4 bg-[#5C061D] text-white text-xs font-bold tracking-wide rounded-xl hover:bg-[#7A0A28] transition-colors shadow-md flex items-center justify-center gap-2 border border-[#C9A227]/40 cursor-pointer"
               >
-                {isAdded ? (
-                  <>
-                    <Check className="w-4 h-4" />
-                    <span>Added to Cart</span>
-                  </>
-                ) : (
-                  <>
-                    <ShoppingBag className="w-4 h-4 text-[#C9A227]" />
-                    <span>Add to Cart (₹{product.price * quantity})</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                onClick={() => {
-                  toggleWishlist(product.id);
-                  toast(isWishlisted ? "Removed from Wishlist" : "Saved to Wishlist ❤️");
-                }}
-                className={`p-3 rounded-xl border transition-colors ${
-                  isWishlisted
-                    ? "bg-[#A3183F] text-white border-[#A3183F]"
-                    : "bg-white text-[#5C061D] border-[#E8D8D3]"
-                }`}
-              >
-                <Heart className={`w-4 h-4 ${isWishlisted ? "fill-white" : ""}`} />
+                <span>Buy Now & Enter Address (₹{product.price * quantity})</span>
               </button>
             </div>
 

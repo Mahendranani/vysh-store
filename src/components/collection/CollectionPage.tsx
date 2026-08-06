@@ -7,6 +7,8 @@ import { useCartStore } from "@/store/useCartStore";
 import { toast } from "sonner";
 import { ChevronDown } from "lucide-react";
 
+import { ProductCard } from "@/components/common/ProductCard";
+
 interface CollectionPageProps {
   collection: CollectionMeta;
   onOpenQuickView?: (product: Product) => void;
@@ -16,27 +18,12 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
   collection,
   onOpenQuickView,
 }) => {
-  const { addItem } = useCartStore();
-  const [addedIds, setAddedIds] = useState<string[]>([]);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Filter products for this collection
   const products = PRODUCTS.filter(
     (p) => p.categorySlug === collection.categorySlug
   );
-
-  const handleAddToCart = (product: Product, e: React.MouseEvent) => {
-    e.stopPropagation();
-    addItem(product, 1);
-    setAddedIds((prev) => [...prev, product.id]);
-    toast.success(`Added "${product.name}" to cart!`, {
-      description: `₹${product.price.toLocaleString("en-IN")} • Pure 925 Silver`,
-      icon: "🛍️",
-    });
-    setTimeout(() => {
-      setAddedIds((prev) => prev.filter((id) => id !== product.id));
-    }, 2000);
-  };
 
   return (
     <div className="min-h-screen bg-[#FFF9F8]">
@@ -111,69 +98,13 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
             </div>
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
-              {products.map((product) => {
-                const isAdded = addedIds.includes(product.id);
-                return (
-                  <div
-                    key={product.id}
-                    onClick={() => onOpenQuickView && onOpenQuickView(product)}
-                    className="group cursor-pointer flex flex-col justify-between"
-                  >
-                    <div>
-                      {/* Image Container */}
-                      <div className="relative w-full aspect-[4/5] rounded-[16px] sm:rounded-[20px] overflow-hidden bg-[#FFF9F8] border border-[#F0E2DE] shadow-xs group-hover:shadow-md transition-all duration-300">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-out"
-                        />
-                        {product.badge && (
-                          <div className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#5C061D] text-white text-[9px] sm:text-[10px] font-bold rounded-full uppercase tracking-wide shadow-sm">
-                            {product.badge}
-                          </div>
-                        )}
-                        {/* Quick View overlay */}
-                        <div className="absolute inset-0 bg-[#5C061D]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                          <span className="px-3 py-1.5 bg-white/90 backdrop-blur-md text-[#5C061D] text-[10px] sm:text-xs font-bold rounded-full shadow-md">
-                            Quick View
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Title & Price */}
-                      <div className="pt-2 pb-1 text-left space-y-0.5">
-                        <h3 className="text-xs sm:text-sm font-semibold text-[#1D1D1D] group-hover:text-[#5C061D] transition-colors line-clamp-1">
-                          {product.name}
-                        </h3>
-                        <div className="flex flex-wrap items-baseline gap-1 sm:gap-2 text-[11px] sm:text-xs">
-                          <span className="font-bold text-[#1D1D1D]">
-                            ₹{product.price.toLocaleString("en-IN")}
-                          </span>
-                          {product.originalPrice && (
-                            <span className="text-[#888888] line-through text-[10px] sm:text-xs">
-                              ₹{product.originalPrice.toLocaleString("en-IN")}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Add to Cart */}
-                    <div className="pt-1">
-                      <button
-                        onClick={(e) => handleAddToCart(product, e)}
-                        className={`w-full py-2 sm:py-3 px-2 sm:px-4 text-[10px] sm:text-xs font-bold tracking-wide rounded-[8px] sm:rounded-[12px] transition-all duration-200 shadow-sm cursor-pointer ${
-                          isAdded
-                            ? "bg-green-700 text-white"
-                            : "bg-[#5C061D] text-white hover:bg-[#7A0A28] active:scale-[0.98]"
-                        }`}
-                      >
-                        {isAdded ? "✓ Added to cart" : "Add to cart"}
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
+              {products.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onOpenQuickView={onOpenQuickView}
+                />
+              ))}
             </div>
           )}
         </div>

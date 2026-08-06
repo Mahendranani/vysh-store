@@ -12,11 +12,14 @@ export interface CartItem {
 interface CartStore {
   items: CartItem[];
   isOpen: boolean;
+  isCheckoutOpen: boolean;
   appliedCoupon: string | null;
   discountPercentage: number;
   openCart: () => void;
   closeCart: () => void;
   toggleCart: () => void;
+  openCheckout: () => void;
+  closeCheckout: () => void;
   addItem: (product: Product, quantity?: number, customOptions?: { name?: string; message?: string; photoUrl?: string }) => void;
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
@@ -32,12 +35,16 @@ interface CartStore {
 export const useCartStore = create<CartStore>((set, get) => ({
   items: [],
   isOpen: false,
+  isCheckoutOpen: false,
   appliedCoupon: null,
   discountPercentage: 0,
 
   openCart: () => set({ isOpen: true }),
   closeCart: () => set({ isOpen: false }),
   toggleCart: () => set((state) => ({ isOpen: !state.isOpen })),
+
+  openCheckout: () => set({ isCheckoutOpen: true, isOpen: false }),
+  closeCheckout: () => set({ isCheckoutOpen: false }),
 
   addItem: (product, quantity = 1, customOptions) => {
     set((state) => {

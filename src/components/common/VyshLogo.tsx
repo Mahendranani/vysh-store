@@ -5,11 +5,13 @@ interface VyshLogoProps {
   className?: string;
   variant?: "gold" | "dark" | "white";
   size?: "sm" | "md" | "lg" | "xl";
+  href?: string;
 }
 
 export const VyshLogo: React.FC<VyshLogoProps> = ({
   className = "",
   size = "lg",
+  href = "/",
 }) => {
   const heightClasses = {
     sm: "h-8 sm:h-10",
@@ -20,7 +22,7 @@ export const VyshLogo: React.FC<VyshLogoProps> = ({
 
   return (
     <Link
-      href="/"
+      href={href}
       className={`inline-flex items-center group select-none transition-transform duration-300 hover:scale-[1.03] ${className}`}
     >
       <div className={`relative ${heightClasses[size]} w-auto flex items-center justify-center`}>

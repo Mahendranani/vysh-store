@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { VyshLogo } from "@/components/common/VyshLogo";
+import { UserAccountMenu } from "@/components/auth/UserAccountMenu";
+import { AuthModal } from "@/components/auth/AuthModal";
 import { useCartStore } from "@/store/useCartStore";
 import { useWishlistStore } from "@/store/useWishlistStore";
 import { PRODUCTS, Product } from "@/data/products";
@@ -380,13 +382,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickView }) => {
               )}
             </button>
 
-            {/* Account Icon */}
-            <button
-              className="p-1.5 sm:p-2 text-[#1D1D1D] hover:text-[#5C061D] transition-colors group"
-              aria-label="User Account"
-            >
-              <User className="w-5 h-5 group-hover:scale-110 transition-transform" />
-            </button>
+            {/* Account Icon Menu */}
+            <UserAccountMenu />
 
             {/* Shopping Cart Icon with Badge Counter */}
             <button
@@ -467,6 +464,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickView }) => {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Global Auth Modal */}
+      <AuthModal />
     </>
   );
 };

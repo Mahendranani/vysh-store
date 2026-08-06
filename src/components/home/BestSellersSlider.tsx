@@ -6,6 +6,8 @@ import { useCartStore } from "@/store/useCartStore";
 import { Star, ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 
+import { ProductCard } from "@/components/common/ProductCard";
+
 interface BestSellersSliderProps {
   onOpenQuickView?: (product: Product) => void;
 }
@@ -66,61 +68,13 @@ export const BestSellersSlider: React.FC<BestSellersSliderProps> = ({ onOpenQuic
         </div>
 
         {/* Product Slider Items */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
           {visibleItems.map((product) => (
-            <div
+            <ProductCard
               key={product.id}
-              onClick={() => onOpenQuickView && onOpenQuickView(product)}
-              className="bg-[#FFF9F8] rounded-[20px] p-4 border border-[#F0E2DE] hover:border-[#C9A227]/50 hover:shadow-luxury transition-all duration-300 group cursor-pointer flex flex-col justify-between"
-            >
-              <div>
-                <div className="relative w-full h-[220px] rounded-xl overflow-hidden mb-4">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <span className="absolute top-2.5 left-2.5 px-2.5 py-1 text-[9px] font-bold uppercase rounded-md bg-[#5C061D] text-[#C9A227]">
-                    Top Rated
-                  </span>
-                </div>
-
-                <h3 className="text-base font-serif font-bold text-[#1D1D1D] group-hover:text-[#5C061D] transition-colors line-clamp-1">
-                  {product.name}
-                </h3>
-                <p className="text-xs text-[#6E5D57] mt-0.5">{product.category}</p>
-
-                {/* Stars */}
-                <div className="flex items-center gap-1 mt-2">
-                  <Star className="w-3.5 h-3.5 fill-[#C9A227] text-[#C9A227]" />
-                  <span className="text-xs font-bold text-[#1D1D1D]">
-                    {product.rating}
-                  </span>
-                  <span className="text-[11px] text-[#6E5D57]">
-                    ({product.reviewsCount})
-                  </span>
-                </div>
-              </div>
-
-              {/* Footer */}
-              <div className="mt-4 pt-3 border-t border-[#E8D8D3] flex items-center justify-between">
-                <span className="text-base font-bold text-[#5C061D]">
-                  ₹{product.price}
-                </span>
-
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    addItem(product, 1);
-                    toast.success(`Added ${product.name} to cart!`);
-                  }}
-                  className="p-2.5 rounded-lg bg-[#5C061D] text-white hover:bg-[#7A0A28] transition-colors"
-                  aria-label="Add to Cart"
-                >
-                  <ShoppingBag className="w-4 h-4 text-[#C9A227]" />
-                </button>
-              </div>
-            </div>
+              product={product}
+              onOpenQuickView={onOpenQuickView}
+            />
           ))}
         </div>
       </div>
