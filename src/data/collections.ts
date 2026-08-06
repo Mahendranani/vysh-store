@@ -340,13 +340,13 @@ export const COLLECTIONS: CollectionMeta[] = [
     slug: "bangles",
     title: "Silver Bangles",
     subtitle: "The Sound of Elegance",
-    bannerImage: "/category-cards/bangles.png",
+    bannerImage: "/bangles/banglesbanner.png",
     categoryName: "Bangles",
     categorySlug: "bangles",
     galleryImages: [
+      "/bangles/banglesbanner.png",
       "/category-cards/bangles.png",
       "/category-cards/bracelets.png",
-      "/category-cards/anklets.png",
     ],
     info: {
       heading: "Bangles — 925 Silver in Every Tradition",
@@ -366,6 +366,40 @@ export const COLLECTIONS: CollectionMeta[] = [
         { q: "What bangle sizes does Vysh offer?", a: "We offer sizes 2.4, 2.6, 2.8, and 2.10 (standard Indian sizing). Custom sizes available." },
         { q: "Are Vysh bangles adjustable?", a: "Most designs are fixed size. Open-cuff bangles are adjustable for a flexible fit." },
         { q: "Can bangles be engraved?", a: "Yes — personalized engraving is available for wider band bangle designs." },
+      ],
+    },
+  },
+  {
+    slug: "watches",
+    title: "Luxury Silver Watches",
+    subtitle: "Timepieces of Royal Distinction",
+    bannerImage: "/watches/watchbanner.png",
+    categoryName: "Watches",
+    categorySlug: "watches",
+    badgeLabel: "Royal Collection",
+    galleryImages: [
+      "/watches/watchbanner.png",
+      "/category-cards/watches.png",
+      "/category-cards/cufflinks.png",
+    ],
+    info: {
+      heading: "Luxury Watches — Precision Wrapped in Pure 925 Silver",
+      about:
+        "Vysh Luxury Silver Watches combine Swiss quartz movement with hand-crafted 925 Sterling Silver cases and bracelet straps. Designed for royalty and built for timeless durability.",
+      stylingTips: [
+        "Pair a silver bracelet watch with tailored formal suits or festive sherwanis.",
+        "Stack a minimalist silver watch with thin silver cuffs for a contemporary luxury look.",
+        "Choose a mother-of-pearl dial watch to add subtle sheen to evening dresses.",
+      ],
+      careInstructions: [
+        "Water-resistant up to 30m; avoid prolonged submersion.",
+        "Store in the signature Vysh watch box when not wearing.",
+        "Clean case and strap gently with a soft micro-fiber silver polishing cloth.",
+      ],
+      faqs: [
+        { q: "Are Vysh watches made of real silver?", a: "Yes — the watch case, bezel, and bracelet strap are crafted in hallmarked 925 Sterling Silver." },
+        { q: "What warranty comes with Vysh watches?", a: "Every Vysh watch includes a 2-Year International Warranty card." },
+        { q: "Can links be removed for sizing?", a: "Yes — complimentary strap sizing is included with every order." },
       ],
     },
   },

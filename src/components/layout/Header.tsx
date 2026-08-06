@@ -169,6 +169,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickView }) => {
                       Bangles
                     </Link>
                     <Link
+                      href="/collections/watches"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block py-2.5 px-3 text-sm font-semibold text-[#1D1D1D] hover:bg-[#5C061D]/10 hover:text-[#5C061D] rounded-xl transition-colors"
+                    >
+                      Watches
+                    </Link>
+                    <Link
                       href="/collections/charm-duo"
                       onClick={() => setIsMobileMenuOpen(false)}
                       className="block py-2.5 px-3 text-sm font-semibold text-[#1D1D1D] hover:bg-[#5C061D]/10 hover:text-[#5C061D] rounded-xl transition-colors"
@@ -191,7 +198,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickView }) => {
           </div>
 
           {/* 2. Center: Desktop Navigation Menu Links & Interactive Dropdowns */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-7">
             {/* New Arrivals */}
             <Link
               href="/collections/new-arrivals"
@@ -216,6 +223,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickView }) => {
               className="text-sm font-semibold text-[#1D1D1D] hover:text-[#5C061D] transition-colors relative group py-1"
             >
               <span>Earrings</span>
+              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5C061D] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 transform origin-left rounded-full" />
+            </Link>
+
+            {/* Bangles */}
+            <Link
+              href="/collections/bangles"
+              className="text-sm font-semibold text-[#1D1D1D] hover:text-[#5C061D] transition-colors relative group py-1"
+            >
+              <span>Bangles</span>
               <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5C061D] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 transform origin-left rounded-full" />
             </Link>
 
@@ -266,6 +282,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickView }) => {
               className="text-sm font-semibold text-[#1D1D1D] hover:text-[#5C061D] transition-colors relative group py-1"
             >
               <span>Rings</span>
+              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5C061D] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 transform origin-left rounded-full" />
+            </Link>
+
+            {/* Watches */}
+            <Link
+              href="/collections/watches"
+              className="text-sm font-semibold text-[#1D1D1D] hover:text-[#5C061D] transition-colors relative group py-1"
+            >
+              <span>Watches</span>
               <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#5C061D] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 transform origin-left rounded-full" />
             </Link>
 
